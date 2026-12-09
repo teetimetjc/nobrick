@@ -104,7 +104,7 @@
     const r = await fetch(C.WORKER + path, {method, body: body instanceof Blob ? body : JSON.stringify(body || {}),
       headers: {"Authorization": "Bearer " + (S.get("tt_token") || ""), ...(body instanceof Blob ? {} : {"Content-Type": "application/json"}), ...extra}});
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || (j.error && j.error.code && j.error.code !== "ok")) throw new Error((j.error && (j.error.message || j.error.code)) || j.error_description || ("HTTP " + r.status));
+    if (!r.ok || (j.error && j.error.code && j.error.code !== "ok")) throw new Error((j.error && ((j.error.message || "") + (j.error.code ? " (" + j.error.code + ")" : ""))) || j.error_description || ("HTTP " + r.status));
     return j;
   }
 
