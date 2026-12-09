@@ -164,7 +164,8 @@
     const st = "post-" + Math.random().toString(36).slice(2);
     S.set("tt_state", st);
     location.href = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({client_key: C.CLIENT_KEY,
-      scope: C.SCOPES, response_type: "code", redirect_uri: C.REDIRECT_URI, state: st});
+      scope: C.SCOPES, response_type: "code", redirect_uri: C.REDIRECT_URI, state: st,
+      disable_auto_auth: "1"});  // always show TikTok's approval screen
   };
   $("logout").onclick = () => { S.del("tt_token"); location.reload(); };
   ["privacy", "disclose", "brand_organic", "brand_content", "title"].forEach((id) => $(id).addEventListener("input", update));
