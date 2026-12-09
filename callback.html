@@ -25,6 +25,9 @@
 </main>
 <script>
   const q = new URLSearchParams(location.search);
+  if ((q.get("state") || "").startsWith("post-")) {   // login from the posting page: hand the code straight back to it
+    location.replace("post.html" + location.search);
+  }
   const code = q.get("code"), err = q.get("error_description") || q.get("error");
   const el = document.getElementById("code");
   if (code) {
