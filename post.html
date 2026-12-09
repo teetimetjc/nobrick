@@ -187,7 +187,7 @@
 
   $("post").onclick = async () => {
     posting = true; update();
-    const res = $("result"); res.hidden = false; res.className = "note"; res.textContent = "Uploading…";
+    const res = $("result"); res.hidden = false; res.className = "note"; res.textContent = "Starting upload…";
     const disclose = $("disclose").checked;
     try {
       const init = await api("/init", {
@@ -197,7 +197,8 @@
           brand_content_toggle: disclose && $("brand_content").checked,
           brand_organic_toggle: disclose && $("brand_organic").checked},
         source_info: {source: "FILE_UPLOAD", video_size: file.size, chunk_size: file.size, total_chunk_count: 1}});
-      await api("/upload", file, "PUT", {"X-Upload-Url": init.data.upload_url});
+      res.textContent = "Uploading the video…";
+      await api("/upload", file, "PUT", {"X-Upload-Url": init.data.upload_url, "X-Video-Type": file.type || "video/mp4"});
       res.textContent = "Uploaded. TikTok is processing your video…";
       const id = init.data.publish_id;
       for (let i = 0; i < 60; i++) {
